@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Куриные наггетсы в духовке</title>
+<title>Курячі наггетси в духовці</title>
 <style>
   :root {
     --bg: #0f0f0f;
@@ -21,7 +21,7 @@
     color: var(--text);
     font-family: -apple-system, 'Segoe UI', sans-serif;
     font-size: 20px;
-    line-height: 1.7;
+    line-height: 1.8;
     padding: 16px;
     max-width: 700px;
     margin: 0 auto;
@@ -94,8 +94,8 @@
   section h2 .num {
     background: var(--accent);
     color: #000;
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -104,6 +104,15 @@
     font-weight: 700;
     flex-shrink: 0;
   }
+
+  h3 {
+    font-size: 1.05rem;
+    color: var(--accent);
+    margin: 18px 0 8px;
+    opacity: 0.85;
+  }
+
+  p { margin-bottom: 10px; }
 
   ul, ol {
     padding-left: 24px;
@@ -120,9 +129,10 @@
     gap: 10px;
   }
 
-  @media (max-width: 400px) {
+  @media (max-width: 420px) {
     .ingredients-grid { grid-template-columns: 1fr; }
     .kbzhu { grid-template-columns: repeat(2, 1fr); }
+    header h1 { font-size: 1.6rem; }
   }
 
   .ingredient {
@@ -135,12 +145,13 @@
   .ingredient .amount {
     font-weight: 700;
     color: var(--accent);
-    font-size: 1.1rem;
+    font-size: 1.15rem;
   }
 
   .ingredient .name {
     color: var(--text);
-    margin-top: 2px;
+    margin-top: 3px;
+    font-size: 0.95rem;
   }
 
   .tip {
@@ -153,13 +164,11 @@
     color: #b8e6b8;
   }
 
-  .tip::before {
-    content: "💡 ";
-  }
+  .tip::before { content: "💡 "; }
 
   .warning {
     background: #2a1f1f;
-    border: 1px solid #e05;
+    border: 1px solid #c03;
     border-radius: 10px;
     padding: 14px 16px;
     margin-top: 14px;
@@ -167,9 +176,7 @@
     color: #ffb3b3;
   }
 
-  .warning::before {
-    content: "⚠️ ";
-  }
+  .warning::before { content: "⚠️ "; }
 
   .step-time {
     font-size: 0.85rem;
@@ -178,11 +185,12 @@
     padding: 2px 10px;
     border-radius: 20px;
     display: inline-block;
-    margin-left: auto;
+    margin-left: 8px;
   }
 
   .quick-scheme {
     counter-reset: step;
+    padding-left: 0;
   }
 
   .quick-scheme li {
@@ -195,7 +203,6 @@
     border-radius: 10px;
     margin-bottom: 8px;
     list-style: none;
-    padding-left: 14px;
   }
 
   .quick-scheme li::before {
@@ -203,8 +210,8 @@
     background: var(--accent);
     color: #000;
     font-weight: 700;
-    width: 30px;
-    height: 30px;
+    min-width: 32px;
+    height: 32px;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -212,6 +219,23 @@
     flex-shrink: 0;
     font-size: 1rem;
   }
+
+  .size-table {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .size-box {
+    background: #222;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .size-box .sz { font-size: 1.2rem; font-weight: 700; color: var(--accent); }
+  .size-box .sl { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
 
   footer {
     text-align: center;
@@ -224,166 +248,279 @@
 <body>
 
 <header>
-  <h1>🍗 Куриные наггетсы<br>в духовке</h1>
-  <p>Без фритюра · 3–4 порции · ~20 минут в духовке</p>
+  <h1>🍗 Курячі наггетси<br>в духовці</h1>
+  <p>Без фритюру · 3–4 порції · ~20 хвилин у духовці</p>
 </header>
 
-<!-- КБЖУ на порцию -->
+<!-- КБЖУ на порцію -->
 <div class="kbzhu">
   <div class="kbzhu-item">
     <span class="val">265</span>
-    <span class="lbl">ккал</span>
+    <span class="lbl">ккал / порція</span>
   </div>
   <div class="kbzhu-item">
-    <span class="val">40г</span>
-    <span class="lbl">белок</span>
+    <span class="val">40 г</span>
+    <span class="lbl">білок</span>
   </div>
   <div class="kbzhu-item">
-    <span class="val">6г</span>
-    <span class="lbl">жиры</span>
+    <span class="val">6 г</span>
+    <span class="lbl">жири</span>
   </div>
   <div class="kbzhu-item">
-    <span class="val">12г</span>
-    <span class="lbl">углеводы</span>
+    <span class="val">12 г</span>
+    <span class="lbl">вуглеводи</span>
   </div>
 </div>
 
-<!-- Ингредиенты -->
+<!-- Інгредієнти -->
 <section>
-  <h2>🛒 Ингредиенты</h2>
+  <h2>🛒 Інгредієнти на 3–4 порції</h2>
+
+  <h3>Основні продукти</h3>
   <div class="ingredients-grid">
     <div class="ingredient">
       <div class="amount">700 г</div>
-      <div class="name">Куриное филе</div>
+      <div class="name">Куряче філе</div>
     </div>
     <div class="ingredient">
       <div class="amount">1 шт</div>
-      <div class="name">Яйцо</div>
+      <div class="name">Яйце</div>
     </div>
     <div class="ingredient">
       <div class="amount">80 г</div>
-      <div class="name">Греческий йогурт</div>
+      <div class="name">Грецький йогурт без цукру (густий)</div>
     </div>
     <div class="ingredient">
       <div class="amount">80–100 г</div>
-      <div class="name">Кукурузные хлопья без сахара или панировочные сухари</div>
+      <div class="name">Кукурудзяні пластівці без цукру або панірувальні сухарі</div>
     </div>
+  </div>
+
+  <h3>Спеції</h3>
+  <div class="ingredients-grid">
     <div class="ingredient">
       <div class="amount">1 ч.л.</div>
-      <div class="name">Соль</div>
+      <div class="name">Сіль (без гірки)</div>
     </div>
     <div class="ingredient">
       <div class="amount">½ ч.л.</div>
-      <div class="name">Чёрный перец</div>
+      <div class="name">Чорний мелений перець</div>
     </div>
     <div class="ingredient">
       <div class="amount">1 ч.л.</div>
-      <div class="name">Сладкая паприка</div>
+      <div class="name">Солодка паприка</div>
     </div>
     <div class="ingredient">
       <div class="amount">1 ч.л.</div>
-      <div class="name">Сухой чеснок</div>
+      <div class="name">Сухий часник</div>
     </div>
   </div>
+
+  <h3>Додатково</h3>
+  <p>Пергамент для випікання</p>
 </section>
 
-<!-- Шаг 1 -->
+<!-- Що знадобиться -->
 <section>
-  <h2><span class="num">1</span> Нарежь курицу</h2>
-  <p>Промой филе, обсуши полотенцем. Нарежь на кусочки:</p>
-  <ul style="margin-top:12px">
-    <li>длина — <strong>4–6 см</strong></li>
-    <li>ширина — <strong>2–3 см</strong></li>
-    <li>толщина — <strong>1,5–2 см</strong></li>
-  </ul>
-  <div class="tip">Одинаковые кусочки готовятся равномерно</div>
-</section>
-
-<!-- Шаг 2 -->
-<section>
-  <h2><span class="num">2</span> Сделай маринад</h2>
-  <p>В миске смешай:</p>
-  <ul style="margin-top:12px">
-    <li>1 яйцо</li>
-    <li>80 г йогурта</li>
-    <li>все специи: соль, перец, паприка, чеснок</li>
-  </ul>
-  <p style="margin-top:12px">Перемешай до однородности.</p>
-  <div class="tip">Йогурт делает мясо мягче и помогает панировке держаться</div>
-</section>
-
-<!-- Шаг 3 -->
-<section>
-  <h2><span class="num">3</span> Замаринуй курицу</h2>
-  <p>Добавь кусочки курицы в маринад, хорошо перемешай. Накрой и оставь.</p>
-  <ul style="margin-top:12px">
-    <li>Минимум — <strong>20–30 минут</strong></li>
-    <li>Лучше — <strong>1 час</strong></li>
-  </ul>
-</section>
-
-<!-- Шаг 4 -->
-<section>
-  <h2><span class="num">4</span> Подготовь панировку</h2>
-  <p><strong>Вариант 1:</strong> Кукурузные хлопья без сахара — измельчи в крошку руками или скалкой.</p>
-  <p style="margin-top:10px"><strong>Вариант 2:</strong> Панировочные сухари — просто пересыпь в миску.</p>
-  <div class="tip">Не измельчай в пыль — нужна именно крошка</div>
-</section>
-
-<!-- Шаг 5 -->
-<section>
-  <h2><span class="num">5</span> Разогрей духовку</h2>
+  <h2>🔧 Що знадобиться</h2>
   <ul>
-    <li><strong>200°C</strong> — обычный режим верх-низ</li>
-    <li><strong>190°C</strong> — если есть конвекция</li>
+    <li>Розробна дошка</li>
+    <li>Ніж</li>
+    <li>2 миски</li>
+    <li>Ложка</li>
+    <li>Деко</li>
+    <li>Духовка</li>
   </ul>
-  <p style="margin-top:12px">Застели противень пергаментом.</p>
 </section>
 
-<!-- Шаг 6 -->
+<!-- Крок 1 -->
 <section>
-  <h2><span class="num">6</span> Обваляй в панировке</h2>
-  <p>Каждый кусочек достань из маринада и обваляй в крошке со всех сторон. Немного прижми рукой.</p>
-  <div class="tip">Выкладывай кусочки с промежутками — не вплотную</div>
-  <div class="warning">Слишком толстая панировка — корочка отвалится</div>
-</section>
-
-<!-- Шаг 7 -->
-<section>
-  <h2><span class="num">7</span> Запекай <span class="step-time">18–22 мин</span></h2>
-  <p>Поставь противень в горячую духовку на <strong>18–22 минуты</strong>.</p>
-  <p style="margin-top:12px">Через <strong>10–12 минут</strong> переверни наггетсы на другую сторону.</p>
-  <p style="margin-top:12px">Готово, когда:</p>
-  <ul style="margin-top:8px">
-    <li>снаружи — золотистая корочка</li>
-    <li>внутри — мясо белое, без розовых участков</li>
-    <li>сок при разрезе прозрачный</li>
-  </ul>
-  <div class="warning">Не передерживай — курица станет сухой</div>
-</section>
-
-<!-- Быстрая схема -->
-<section>
-  <h2>⚡ Коротко</h2>
-  <ol class="quick-scheme">
-    <li>Нарезать филе на кусочки</li>
-    <li>Смешать яйцо + йогурт + специи</li>
-    <li>Замариновать минимум 20 минут</li>
-    <li>Обвалять в панировке</li>
-    <li>Разогреть духовку до 200°C</li>
-    <li>Выложить на пергамент с промежутками</li>
-    <li>Запекать 18–22 мин, перевернуть раз</li>
+  <h2><span class="num">1</span> Підготуй курку</h2>
+  <p>Використовуй <strong>700 г курячого філе</strong> (грудка — найкращий варіант: багато білка, мало жиру).</p>
+  <ol>
+    <li>Промий філе холодною водою.</li>
+    <li>Обсуши паперовими рушниками.</li>
+    <li>Видали плівки, жилки та тверді частини.</li>
+    <li>Наріж на шматочки.</li>
   </ol>
+
+  <h3>Який розмір шматочків</h3>
+  <div class="size-table">
+    <div class="size-box"><div class="sz">4–6 см</div><div class="sl">довжина</div></div>
+    <div class="size-box"><div class="sz">2–3 см</div><div class="sl">ширина</div></div>
+    <div class="size-box"><div class="sz">1,5–2 см</div><div class="sl">товщина</div></div>
+  </div>
+  <div class="tip">Однакові шматочки готуються рівномірно. Занадто великі — погано пропікаються всередині. Занадто маленькі — пересихають.</div>
+</section>
+
+<!-- Крок 2 -->
+<section>
+  <h2><span class="num">2</span> Приготуй маринад</h2>
+  <p>Візьми велику миску і додай:</p>
+  <ul>
+    <li><strong>1 яйце</strong></li>
+    <li><strong>80 г грецького йогурту</strong></li>
+    <li><strong>1 ч.л. солі</strong></li>
+    <li><strong>½ ч.л. чорного перцю</strong></li>
+    <li><strong>1 ч.л. паприки</strong></li>
+    <li><strong>1 ч.л. сухого часнику</strong></li>
+  </ul>
+  <p>Ретельно перемішай до однорідної маси.</p>
+  <div class="tip">Суміш має бути не надто рідкою — трохи густою та рівномірною за кольором. Йогурт робить м'ясо м'якшим, допомагає спеціям рівномірно розподілитися і паніровці краще триматися.</div>
+</section>
+
+<!-- Крок 3 -->
+<section>
+  <h2><span class="num">3</span> Замаринуй курку</h2>
+  <ol>
+    <li>Додай нарізані шматочки курки в миску з маринадом.</li>
+    <li>Добре перемішай, щоб кожен шматочок був покритий з усіх боків.</li>
+    <li>Накрий миску кришкою або плівкою.</li>
+  </ol>
+  <h3>Скільки маринувати</h3>
+  <ul>
+    <li>Мінімум — <strong>20–30 хвилин</strong></li>
+    <li>Краще — <strong>1 година</strong></li>
+  </ul>
+  <div class="tip">Якщо зовсім немає часу — можна готувати майже одразу, але після маринування смак і текстура будуть кращими.</div>
+</section>
+
+<!-- Крок 4 -->
+<section>
+  <h2><span class="num">4</span> Підготуй паніровку</h2>
+
+  <h3>Варіант 1 — Кукурудзяні пластівці (хрустіші)</h3>
+  <ol>
+    <li>Насип пластівці в пакет або чашу.</li>
+    <li>Подрібни руками, скалкою або в блендері.</li>
+  </ol>
+  <div class="tip">Не перетворюй на пил — потрібна дрібна крихта.</div>
+
+  <h3>Варіант 2 — Панірувальні сухарі</h3>
+  <p>Просто пересип у окрему миску.</p>
+</section>
+
+<!-- Крок 5 -->
+<section>
+  <h2><span class="num">5</span> Розігрій духовку та підготуй деко</h2>
+  <ul>
+    <li><strong>200°C</strong> — звичайний режим верх-низ</li>
+    <li><strong>190°C</strong> — якщо є конвекція</li>
+  </ul>
+  <p>Наггетси потрібно ставити вже в гарячу духовку — так паніровка краще схопиться і буде рум'янішою.</p>
+  <p>Застели деко пергаментом. Переконайся, що поверхня суха і рівна.</p>
+</section>
+
+<!-- Крок 6 -->
+<section>
+  <h2><span class="num">6</span> Обваляй у паніровці</h2>
+  <p>Діставай шматочки курки з маринаду по одному.</p>
+  <p>Для кожного шматочка:</p>
+  <ol>
+    <li>Перекладай у миску з паніровкою.</li>
+    <li>Обвалюй з усіх боків.</li>
+    <li>Трохи притисни крихту руками, щоб вона краще трималась.</li>
+  </ol>
+  <div class="tip">Не роби надто товстий шар паніровки. Достатньо, щоб шматочок був просто добре покритий.</div>
+  <div class="warning">Якщо паніровки буде забагато — корочка може відвалюватися, калорійність виросте.</div>
+</section>
+
+<!-- Крок 7 -->
+<section>
+  <h2><span class="num">7</span> Виклади на деко</h2>
+  <p>Готові шматочки виклади на пергамент.</p>
+  <p>Між ними потрібно залишити трохи місця, щоб:</p>
+  <ul>
+    <li>гаряче повітря циркулювало</li>
+    <li>наггетси запікалися, а не тушкувалися</li>
+    <li>корочка вийшла більш сухою та хрусткою</li>
+  </ul>
+</section>
+
+<!-- Крок 8 -->
+<section>
+  <h2><span class="num">8</span> Запікай <span class="step-time">18–22 хв</span></h2>
+  <p>Постав деко у вже розігріту духовку. Запікай приблизно <strong>18–22 хвилини</strong>.</p>
+  <p>Точний час залежить від розміру шматочків, товщини та особливостей духовки.</p>
+
+  <h3>Переверни в середині</h3>
+  <p>Через <strong>10–12 хвилин</strong> дістань деко і акуратно переверни наггетси на інший бік. Потім поверни в духовку ще на <strong>8–10 хвилин</strong>.</p>
+
+  <div class="warning">Не передержуй — курка стане сухою.</div>
+</section>
+
+<!-- Як перевірити -->
+<section>
+  <h2>✅ Як перевірити готовність</h2>
+  <p>Наггетси готові, коли:</p>
+  <ul>
+    <li>зовні з'явилася золотиста корочка</li>
+    <li>м'ясо всередині стало білим</li>
+    <li>при розрізі немає рожевих ділянок</li>
+    <li>сік всередині прозорий, не мутний</li>
+  </ul>
+  <div class="tip">Якщо сумніваєшся — розріж найбільший шматочок і перевір середину.</div>
+</section>
+
+<!-- Важливі моменти -->
+<section>
+  <h2>⚠️ Важливі моменти</h2>
+  <ul>
+    <li><strong>Не передержуй у духовці</strong> — курка стане сухою.</li>
+    <li><strong>Не ріж надто товсто</strong> — середина готуватиметься надто довго.</li>
+    <li><strong>Не додавай багато олії</strong> — рецепт і так виходить вдало.</li>
+    <li><strong>Не клади шматочки впритул</strong> — не буде гарної корочки.</li>
+  </ul>
 </section>
 
 <!-- Подача -->
 <section>
-  <h2>🥗 Как подавать</h2>
-  <p>С овощами, салатом, рисом, гречкой или просто так.</p>
-  <p style="margin-top:10px">Для вкуса посыпь готовые наггетсы паприкой или сушёными травами.</p>
+  <h2>🥗 Як подавати</h2>
+  <p>Ці наггетси можна їсти:</p>
+  <ul>
+    <li>просто так</li>
+    <li>з овочами</li>
+    <li>з салатом</li>
+    <li>з рисом</li>
+    <li>з картоплею</li>
+    <li>з гречкою</li>
+  </ul>
+  <p>Для смаку можна посипати готові наггетси щіпкою паприки, чорним перцем або сухими травами.</p>
 </section>
 
-<footer>Приятного аппетита 🍗</footer>
+<!-- Вихід -->
+<section>
+  <h2>📊 Вихід та порції</h2>
+  <p>З <strong>700 г курячого філе</strong> виходить приблизно <strong>20–24 наггетси</strong>.</p>
+  <ul>
+    <li>1 порція (з 4) — <strong>5–7 штук</strong></li>
+    <li>1 порція (з 3) — <strong>7–8 штук</strong></li>
+  </ul>
+
+  <h3>Загальне КБЖУ на весь рецепт</h3>
+  <ul>
+    <li>Калорії: <strong>1000–1120 ккал</strong></li>
+    <li>Білок: <strong>150–165 г</strong></li>
+    <li>Жири: <strong>18–28 г</strong></li>
+    <li>Вуглеводи: <strong>35–55 г</strong></li>
+  </ul>
+</section>
+
+<!-- Коротка схема -->
+<section>
+  <h2>⚡ Коротка схема приготування</h2>
+  <ol class="quick-scheme">
+    <li>Нарізати куряче філе на шматочки</li>
+    <li>Змішати яйце, йогурт і спеції</li>
+    <li>Замаринувати курку мінімум 20 хвилин</li>
+    <li>Обваляти в паніровці</li>
+    <li>Розігріти духовку до 200°C, застелити деко пергаментом</li>
+    <li>Викласти на деко з проміжками</li>
+    <li>Запікати 18–22 хвилини, один раз перевернути</li>
+  </ol>
+</section>
+
+<footer>Смачного 🍗</footer>
 
 </body>
 </html>
